@@ -125,7 +125,7 @@ class Vehicle {
   }
 
   set productionYear(value) {
-    if (typeof value === 'number' && value <= currentYear) {
+    if (Number.isInteger(value) && value > 0 && value <= currentYear) {
       this.year = value;
     } else {
       console.warn('Некоректний рік випуску');
@@ -209,6 +209,8 @@ console.log(bmw.vehicleAge);
 
 bmw.productionYear = 2035;
 bmw.productionYear = '2015';
+bmw.productionYear = -5; 
+bmw.productionYear = 2015.5;
 console.log(bmw.year);
 
 // Завдання 5
@@ -291,6 +293,10 @@ class ElectricCar extends Car {
     this.batteryLevel = batteryLevel;
   }
   chargeBattery(value) {
+    if (value < 0) {
+      console.warn('Некоректне значення заряду');
+      return;
+    }
     this.batteryLevel += value;
     if (this.batteryLevel > 100) {
       this.batteryLevel = 100;
@@ -334,6 +340,8 @@ tesla.showInfo();
 
 nissan.showInfo();
 nissan.chargeBattery(80);
+nissan.showInfo();
+nissan.chargeBattery(-200); 
 nissan.showInfo();
 
 // Завдання 7
